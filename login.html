@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login • Posts Dashboard</title>
+    <link rel="stylesheet" href="./index.css" />
+    <script defer src="./index.js"></script>
+  </head>
+  <body data-page="login">
+    <main class="auth-container">
+      <section class="card">
+        <h1 class="title">Sign in</h1>
+        <form id="login-form" novalidate>
+          <div class="form-control">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+            />
+            <small class="error" data-error-for="email"></small>
+          </div>
+          <div class="form-control">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              minlength="6"
+              required
+            />
+            <small class="error" data-error-for="password"></small>
+          </div>
+          <button type="submit" class="btn primary block">Login</button>
+
+          <p style="margin-top: 0.75rem; text-align: center">
+            Don’t have an account? <a href="./signup.html">Sign up</a>
+          </p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

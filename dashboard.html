@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard • Posts</title>
+  <link rel="stylesheet" href="./index.css">
+  <script defer src="./index.js"></script>
+</head>
+<body data-page="dashboard">
+  <header class="app-header">
+    <div class="brand">Posts Dashboard</div>
+    <button id="logout-btn" class="btn danger">Logout</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav>
+        <button class="nav-link active" data-view="table-view">Posts</button>
+        <button class="nav-link" data-view="form-view">New Post</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div id="banner" class="banner hidden"></div>
+
+      <section id="table-view" class="view">
+        <div class="toolbar">
+          <input id="search-input" type="search" placeholder="Search by title or body…">
+          <div class="grow"></div>
+          <label class="inline">
+            Page size:
+            <select id="page-size">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table id="posts-table">
+            <thead>
+              <tr>
+                <th data-sort="id">ID <span class="sort-indicator" data-for="id"></span></th>
+                <th data-sort="title">Title <span class="sort-indicator" data-for="title"></span></th>
+                <th>Body</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="posts-tbody">
+            </tbody>
+          </table>
+          <div id="empty-state" class="empty hidden">No posts match your search.</div>
+        </div>
+
+        <div class="pagination">
+          <button id="prev-page" class="btn">Prev</button>
+          <span id="page-info"></span>
+          <button id="next-page" class="btn">Next</button>
+        </div>
+      </section>
+
+      <section id="form-view" class="view hidden">
+        <form id="post-form" novalidate class="card">
+          <h2 id="form-title">Create Post</h2>
+          <input type="hidden" id="post-id">
+          <div class="form-control">
+            <label for="post-title">Title</label>
+            <input id="post-title" type="text" required minlength="3" placeholder="Post title">
+            <small class="error" data-error-for="post-title"></small>
+          </div>
+          <div class="form-control">
+            <label for="post-body">Body</label>
+            <textarea id="post-body" rows="6" required minlength="10" placeholder="Write something meaningful…"></textarea>
+            <small class="error" data-error-for="post-body"></small>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Save</button>
+            <button type="button" id="form-cancel" class="btn">Cancel</button>
+            <button type="reset" class="btn ghost">Reset</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <template id="row-template">
+    <tr>
+      <td class="cell-id"></td>
+      <td class="cell-title"></td>
+      <td class="cell-body"></td>
+      <td class="cell-actions">
+        <button class="btn xs" data-action="edit">Edit</button>
+        <button class="btn xs danger" data-action="delete">Delete</button>
+      </td>
+    </tr>
+  </template>
+</body>
+</html>
